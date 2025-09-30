@@ -1,0 +1,84 @@
+# Меню зачарований для броні
+id: armor
+provider: default
+type: CHEST
+size: 54
+title: '&#f89d57Зачарования для брони'
+items:
+  # Навигационные иконки
+  sword_enchants:
+    display_name: "&7Зачарования для оружия"
+    lore:
+      - "&#FF6600 ➥ Нажмите&#FFFFFF, чтобы перейти"
+    material: NETHERITE_SWORD
+    on_click:
+      commands:
+        - '[OPEN] weapons'
+  pickaxe_enchants:
+    display_name: "&7Зачарования для инструментов"
+    lore:
+      - "&#FF6600 ➥ Нажмите&#FFFFFF, чтобы перейти"
+    material: NETHERITE_PICKAXE
+    on_click:
+      commands:
+        - '[OPEN] tools'
+  armor_enchants:
+    display_name: "&a&lЗачарования для брони"
+    lore:
+      - '&fВы находитесь в этом разделе.'
+    material: NETHERITE_CHESTPLATE
+    glow: true
+
+  # Динамически генерируемые предметы зачарований
+  # Система будет автоматически добавлять сюда зачарования с target_items: [ARMOR, HELMETS, CHESTPLATES, LEGGINGS, BOOTS]
+
+  glass:
+    display_name: "&7"
+    material: RED_STAINED_GLASS_PANE
+
+  leave:
+    display_name: "&c&lНазад"
+    lore:
+      - "&#FF6600 ➥ Нажмите&#FFFFFF, чтобы вернуться"
+    material: SPECTRAL_ARROW
+    on_click:
+      commands:
+        - '[OPEN] main'
+
+# Размещение предметов
+layout:
+  - "ggggggggg"
+  - "g s p a g"
+  - "g e e e g"
+  - "g e e e g"
+  - "g e e e g"
+  - "ggggLgggg"
+
+# Привязка ключей layout к предметам
+map:
+  g: glass
+  s: sword_enchants
+  p: pickaxe_enchants
+  a: armor_enchants
+  e: # слоты для динамических энчантов
+  L: leave
+
+# Анимация
+animation:
+  - tick: 1
+    opcodes:
+      - "set: glass 0-8, 45-53"
+  - tick: 2
+    opcodes:
+      - "set: glass 9,17,36,44"
+  - tick: 4
+    opcodes:
+      - "set: sword_enchants 10"
+      - "set: pickaxe_enchants 12"
+      - "set: armor_enchants 14"
+  - tick: 5
+    opcodes:
+      - "set: leave 49"
+  - tick: 6
+    opcodes:
+      - "populate_enchants: e armor"

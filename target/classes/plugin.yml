@@ -1,0 +1,11 @@
+name: AtheriumEnchants
+version: '3.0'
+main: ua.etherium.AtheriumEnchants
+api-version: '1.21'
+authors: [oleze_bebidjonov]
+description: Custom enchantments plugin
+softdepend: [Vault, WorldGuard]
+commands:
+  atheriumenchants:
+    description: Main command for AtheriumEnchants
+    aliases: [ate, ae, ce, customenchants]

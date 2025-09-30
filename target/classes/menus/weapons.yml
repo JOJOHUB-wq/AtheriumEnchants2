@@ -1,0 +1,89 @@
+# Меню зачарований для зброї
+id: weapons
+provider: default
+type: CHEST
+size: 54
+title: '&#f89d57Зачарования для оружия'
+items:
+  # Навигационные иконки
+  sword_enchants:
+    display_name: "&a&lЗачарования для оружия"
+    lore:
+      - '&fВы находитесь в этом разделе.'
+    material: NETHERITE_SWORD
+    glow: true
+  pickaxe_enchants:
+    display_name: "&7Зачарования для инструментов"
+    lore:
+      - "&#FF6600 ➥ Нажмите&#FFFFFF, чтобы перейти"
+    material: NETHERITE_PICKAXE
+    on_click:
+      commands:
+        - '[OPEN] tools'
+  armor_enchants:
+    display_name: "&7Зачарования для брони"
+    lore:
+      - "&#FF6600 ➥ Нажмите&#FFFFFF, чтобы перейти"
+    material: NETHERITE_CHESTPLATE
+    on_click:
+      commands:
+        - '[OPEN] armor'
+
+  # Динамически генерируемые предметы зачарований
+  # Система будет автоматически добавлять сюда зачарования с target_items: [SWORDS, AXES, BOWS, CROSSBOWS, TRIDENTS]
+  # Пример предмета (будет заменен реальными данными из enchants.yml):
+  # vampirism:
+  #   material: ENCHANTED_BOOK
+  #   dynamic_lore: true # Указывает, что лор генерируется из enchants.yml
+
+  glass:
+    display_name: "&7"
+    material: RED_STAINED_GLASS_PANE
+
+  leave:
+    display_name: "&c&lНазад"
+    lore:
+      - "&#FF6600 ➥ Нажмите&#FFFFFF, чтобы вернуться"
+    material: SPECTRAL_ARROW
+    on_click:
+      commands:
+        - '[OPEN] main'
+
+# Размещение предметов
+layout:
+  - "ggggggggg"
+  - "g s p a g"
+  - "g e e e g"
+  - "g e e e g"
+  - "g e e e g"
+  - "ggggLgggg"
+
+# Привязка ключей layout к предметам
+map:
+  g: glass
+  s: sword_enchants
+  p: pickaxe_enchants
+  a: armor_enchants
+  e: # слоты для динамических энчантов
+  L: leave
+
+# Анимация (опционально, можно упростить или усложнить)
+animation:
+  - tick: 1
+    opcodes:
+      - "set: glass 0-8, 45-53"
+  - tick: 2
+    opcodes:
+      - "set: glass 9,17,36,44"
+  - tick: 4
+    opcodes:
+      - "set: sword_enchants 10"
+      - "set: pickaxe_enchants 12"
+      - "set: armor_enchants 14"
+  - tick: 5
+    opcodes:
+      - "set: leave 49"
+  - tick: 6
+    opcodes:
+      # Система сама расставит энчанты по 'e' слотам
+      - "populate_enchants: e weapons"

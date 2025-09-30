@@ -1,0 +1,378 @@
+# =================================================================
+# AtheriumEnchants Configuration
+# Автор: oleze_bebidjonov
+#
+# Здесь настраиваются все кастомные зачарования.
+# Вы можете добавлять, изменять и удалять зачарования.
+#
+# ОБЩИЕ ПАРАМЕТРЫ:
+# enabled: true/false - Включено ли зачарование.
+# name: "Имя" - Отображаемое имя зачарования (поддерживает цветовые коды &).
+# description: ["Строка 1", "Строка 2"] - Описание, которое будет в лоре книги и предмета.
+# max_level: <число> - Максимальный уровень зачарования.
+# anvil_cost: <число> - Стоимость комбинирования в наковальне за уровень.
+# target_items: [категория1, категория2] - На какие предметы можно наложить чар.
+#   Категории: ALL, SWORDS, PICKAXES, AXES, SHOVELS, HOES, BOWS, CROSSBOWS, TRIDENTS, ARMOR, HELMETS, CHESTPLATES, LEGGINGS, BOOTS, TOOLS
+# conflicts: [чар1, чар2] - Список конфликтующих зачарований (по их ключам, например, "timber").
+# rarity: COMMON, UNCOMMON, RARE, EPIC, LEGENDARY - Редкость. Влияет на шанс получения.
+# rarity_display: "Текст" - Как редкость будет отображаться в лоре.
+# table:
+#   enabled: true/false - Можно ли получить на столе зачарований.
+#   chance_weight: <число> - Вес шанса (чем выше, тем чаще).
+#   min_level: <число> - Минимальный уровень стола для получения.
+# purchase:
+#   enabled: true/false - Можно ли купить в меню.
+#   price: <число> - Цена за первый уровень. Цена последующих уровней умножается на уровень.
+# levels:
+#   <уровень>:
+#     <параметр>: <значение> - Уникальные настройки для каждого уровня.
+# =================================================================
+
+# --- Зачарования для Инструментов ---
+
+blast_mining:
+  enabled: true
+  name: "&7Бульдозер"
+  description:
+    - "&fКопает блоки в области 3x3."
+    - "&fНа втором уровне область увеличивается до 3x3x3."
+  max_level: 2
+  anvil_cost: 10
+  target_items: [PICKAXES, SHOVELS]
+  conflicts: [timber]
+  rarity: LEGENDARY
+  rarity_display: "&#EDFF43Л&#EEFF42е&#EEFF41г&#EFFF40е&#F0FF3Fн&#F1FF3Eд&#F1FF3Dа&#F2FF3Cр&#F3FF3Bн&#F3FF3Aы&#F4FF39й"
+  table:
+    enabled: true
+    chance_weight: 1
+    min_level: 30
+  purchase:
+    enabled: true
+    price: 50000
+  destroyable_blocks:
+    PICKAXE: [STONE, COBBLESTONE, DEEPSLATE, NETHERRACK, DIORITE, ANDESITE, GRANITE, DIRT, GRAVEL]
+    SHOVEL: [DIRT, GRASS_BLOCK, SAND, GRAVEL, CLAY]
+  levels:
+    1:
+      radius_x: 1
+      radius_y: 0 # 3x1x3 flat area (3x3 on the ground)
+      radius_z: 1
+    2:
+      radius_x: 1
+      radius_y: 1 # 3x3x3 cube area
+      radius_z: 1
+
+timber:
+  enabled: true
+  name: "&7Лесоруб"
+  description:
+    - "&fСрубает все дерево целиком."
+    - "&fИмеет настраиваемый лимит блоков."
+  max_level: 2
+  anvil_cost: 8
+  target_items: [AXES]
+  conflicts: []
+  rarity: RARE
+  rarity_display: "&#29FF1DР&#39FF2Cе&#4AFF3Aд&#5AFF49к&#6BFF57и&#7BFF66й"
+  table:
+    enabled: true
+    chance_weight: 5
+    min_level: 20
+  purchase:
+    enabled: true
+    price: 20000
+  levels:
+    1:
+      block_limit: 40 # Макс. кол-во срубаемых блоков
+      animation_delay: 1 # Задержка в тиках между рубкой блоков
+    2:
+      block_limit: 200
+      animation_delay: 0
+
+infernal_touch:
+  enabled: true
+  name: "&7Авто-плавка"
+  description:
+    - "&fАвтоматически переплавляет добытые блоки."
+  max_level: 1
+  anvil_cost: 15
+  target_items: [PICKAXES, SHOVELS, AXES]
+  conflicts: []
+  rarity: LEGENDARY
+  rarity_display: "&#EDFF43Л&#EEFF42е&#EEFF41г&#EFFF40е&#F0FF3Fн&#F1FF3Eд&#F1FF3Dа&#F2FF3Cр&#F3FF3Bн&#F3FF3Aы&#F4FF39й"
+  table:
+    enabled: true
+    chance_weight: 1
+    min_level: 25
+  purchase:
+    enabled: true
+    price: 40000
+  smelting_map:
+    IRON_ORE: IRON_INGOT
+    GOLD_ORE: GOLD_INGOT
+    COPPER_ORE: COPPER_INGOT
+    ANCIENT_DEBRIS: NETHERITE_SCRAP
+    SAND: GLASS
+  levels:
+    1: {}
+
+telekinesis:
+  enabled: true
+  name: "&7Магнит"
+  description:
+    - "&fАвтоматически подбирает выкопанные блоки"
+    - "&fпрямо в инвентарь."
+  max_level: 1
+  anvil_cost: 5
+  target_items: [TOOLS]
+  conflicts: []
+  rarity: UNCOMMON
+  rarity_display: "&#886464Н&#8C6868е&#916C6Cо&#957070б&#9A7474ы&#9E7777ч&#A27B7Bн&#A77F7Fа&#AB8383я"
+  table:
+    enabled: true
+    chance_weight: 8
+    min_level: 15
+  purchase:
+    enabled: true
+    price: 15000
+  levels:
+    1: {}
+
+wisdom:
+  enabled: true
+  name: "&7Опытный"
+  description:
+    - "&fУвеличивает получаемый опыт при добыче"
+    - "&fили убийстве мобов."
+  max_level: 3
+  anvil_cost: 5
+  target_items: [TOOLS, SWORDS]
+  conflicts: []
+  rarity: UNCOMMON
+  rarity_display: "&#886464Н&#8C6868е&#916C6Cо&#957070б&#9A7474ы&#9E7777ч&#A27B7Bн&#A77F7Fа&#AB8383я"
+  table:
+    enabled: true
+    chance_weight: 7
+    min_level: 10
+  purchase:
+    enabled: true
+    price: 10000
+  levels:
+    1:
+      experience_multiplier: 1.2 # Множитель опыта x1.2
+    2:
+      experience_multiplier: 1.5
+    3:
+      experience_multiplier: 2.0
+
+# --- Зачарования для Оружия ---
+
+vampirism:
+  enabled: true
+  name: "&7Вампиризм"
+  description:
+    - "&fС шансом восстанавливает здоровье при ударе."
+  max_level: 2
+  anvil_cost: 8
+  target_items: [SWORDS, AXES]
+  conflicts: []
+  rarity: RARE
+  rarity_display: "&#29FF1DР&#39FF2Cе&#4AFF3Aд&#5AFF49к&#6BFF57и&#7BFF66й"
+  table:
+    enabled: true
+    chance_weight: 4
+    min_level: 20
+  purchase:
+    enabled: true
+    price: 25000
+  levels:
+    1:
+      chance: 15 # Шанс в %
+      heal_amount: 1.0 # Количество здоровья (в половинках сердец)
+    2:
+      chance: 25
+      heal_amount: 2.0
+
+toxic:
+  enabled: true
+  name: "&7Отравление"
+  description:
+    - "&fС шансом отравляет противника при ударе."
+  max_level: 3
+  anvil_cost: 6
+  target_items: [SWORDS]
+  conflicts: []
+  rarity: LEGENDARY
+  rarity_display: "&#EDFF43Л&#EEFF42е&#EEFF41г&#EFFF40е&#F0FF3Fн&#F1FF3Eд&#F1FF3Dа&#F2FF3Cр&#F3FF3Bн&#F3FF3Aы&#F4FF39й"
+  table:
+    enabled: true
+    chance_weight: 2
+    min_level: 25
+  purchase:
+    enabled: true
+    price: 30000
+  levels:
+    1:
+      chance: 15
+      duration: 80 # Длительность в тиках (20 тиков = 1 сек)
+      amplifier: 0 # Уровень эффекта (0 = I, 1 = II)
+    2:
+      chance: 25
+      duration: 120
+      amplifier: 0
+    3:
+      chance: 35
+      duration: 140
+      amplifier: 1
+
+identify:
+  enabled: true
+  name: "&7Свечение"
+  description:
+    - "&fС шансом подсвечивает противника."
+  max_level: 1
+  anvil_cost: 7
+  target_items: [SWORDS]
+  conflicts: []
+  rarity: LEGENDARY
+  rarity_display: "&#EDFF43Л&#EEFF42е&#EEFF41г&#EFFF40е&#F0FF3Fн&#F1FF3Eд&#F1FF3Dа&#F2FF3Cр&#F3FF3Bн&#F3FF3Aы&#F4FF39й"
+  table:
+    enabled: true
+    chance_weight: 2
+    min_level: 22
+  purchase:
+    enabled: true
+    price: 28000
+  levels:
+    1:
+      chance: 20
+      duration: 100 # 5 секунд
+
+abrasion:
+  enabled: true
+  name: "&7Окисление"
+  description:
+    - "&fПри ударах ломает броню противника быстрее."
+  max_level: 2
+  anvil_cost: 10
+  target_items: [SWORDS]
+  conflicts: []
+  rarity: LEGENDARY
+  rarity_display: "&#EDFF43Л&#EEFF42е&#EEFF41г&#EFFF40е&#F0FF3Fн&#F1FF3Eд&#F1FF3Dа&#F2FF3Cр&#F3FF3Bн&#F3FF3Aы&#F4FF39й"
+  table:
+    enabled: true
+    chance_weight: 1
+    min_level: 30
+  purchase:
+    enabled: true
+    price: 35000
+  levels:
+    1:
+      chance: 15
+      armor_damage: 5 # Дополнительный урон по броне
+    2:
+      chance: 25
+      armor_damage: 10
+
+sniper:
+  enabled: true
+  name: "&7Снайпер"
+  description:
+    - "&fСтрелы наносят больше урона за каждые"
+    - "&fпройденные блоки."
+  max_level: 3
+  anvil_cost: 8
+  target_items: [BOWS, CROSSBOWS]
+  conflicts: []
+  rarity: EPIC
+  rarity_display: "&#E01DFFЭ&#DD26FFп&#D92FFFи&#D638FFч&#D342FFе&#CF4BFFс&#CC54FFк&#C85DFFи&#C566FFй"
+  table:
+    enabled: true
+    chance_weight: 3
+    min_level: 20
+  purchase:
+    enabled: true
+    price: 30000
+  levels:
+    1:
+      damage_per_block: 0.1 # Доп. урон за каждый блок полета
+      max_bonus_damage: 5.0 # Максимальный бонусный урон
+    2:
+      damage_per_block: 0.15
+      max_bonus_damage: 7.0
+    3:
+      damage_per_block: 0.2
+      max_bonus_damage: 10.0
+
+# --- Зачарования для Брони ---
+
+springs:
+  enabled: true
+  name: "&7Попрыгун"
+  description:
+    - "&fПозволяет совершать двойной прыжок."
+  max_level: 1
+  anvil_cost: 12
+  target_items: [BOOTS]
+  conflicts: []
+  rarity: EPIC
+  rarity_display: "&#E01DFFЭ&#DD26FFп&#D92FFFи&#D638FFч&#D342FFе&#CF4BFFс&#CC54FFк&#C85DFFи&#C566FFй"
+  table:
+    enabled: true
+    chance_weight: 2
+    min_level: 28
+  purchase:
+    enabled: true
+    price: 45000
+  levels:
+    1:
+      jump_velocity: 1.2 # Сила прыжка
+      cooldown: 5 # Кулдаун в секундах
+
+dodge:
+  enabled: true
+  name: "&7Уклонение"
+  description:
+    - "&fС некоторым шансом позволяет полностью"
+    - "&fизбежать полученного урона."
+  max_level: 2
+  anvil_cost: 15
+  target_items: [ARMOR]
+  conflicts: []
+  rarity: EPIC
+  rarity_display: "&#E01DFFЭ&#DD26FFп&#D92FFFи&#D638FFч&#D342FFе&#CF4BFFс&#CC54FFк&#C85DFFи&#C566FFй"
+  table:
+    enabled: true
+    chance_weight: 2
+    min_level: 30
+  purchase:
+    enabled: true
+    price: 60000
+  levels:
+    1:
+      chance: 7
+    2:
+      chance: 12
+
+lavawalker:
+  enabled: true
+  name: "&7Лаваход"
+  description:
+    - "&fПозволяет ходить по лаве, превращая ее"
+    - "&fво временные блоки."
+  max_level: 1
+  anvil_cost: 10
+  target_items: [BOOTS]
+  conflicts: []
+  rarity: LEGENDARY
+  rarity_display: "&#EDFF43Л&#EEFF42е&#EEFF41г&#EFFF40е&#F0FF3Fн&#F1FF3Eд&#F1FF3Dа&#F2FF3Cр&#F3FF3Bн&#F3FF3Aы&#F4FF39й"
+  table:
+    enabled: false
+    chance_weight: 1
+    min_level: 30
+  purchase:
+    enabled: true
+    price: 50000
+  levels:
+    1:
+      radius: 2 # Радиус создания блоков

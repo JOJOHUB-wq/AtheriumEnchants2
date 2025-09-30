@@ -1,0 +1,11 @@
+/app/src/main/java/ua/etherium/enchants/CustomEnchant.java
+/app/src/main/java/ua/etherium/listeners/MainListener.java
+/app/src/main/java/ua/etherium/managers/EnchantmentManager.java
+/app/src/main/java/ua/etherium/managers/ConfigManager.java
+/app/src/main/java/ua/etherium/AtheriumEnchants.java
+/app/src/main/java/ua/etherium/commands/CommandManager.java
+/app/src/main/java/ua/etherium/gui/GuiManager.java
+/app/src/main/java/ua/etherium/gui/AnimatedGui.java
+/app/src/main/java/ua/etherium/enchants/ItemTarget.java
+/app/src/main/java/ua/etherium/enchants/GenericEnchant.java
+/app/src/main/java/ua/etherium/enchants/Rarity.java

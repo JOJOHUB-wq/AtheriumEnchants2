@@ -1,0 +1,13 @@
+ua/etherium/enchants/CustomEnchant.class
+ua/etherium/gui/AnimatedGui.class
+ua/etherium/gui/GuiManager.class
+ua/etherium/gui/AnimatedGui$1.class
+ua/etherium/managers/ConfigManager.class
+ua/etherium/listeners/MainListener.class
+ua/etherium/enchants/Rarity.class
+ua/etherium/enchants/GenericEnchant.class
+ua/etherium/enchants/ItemTarget.class
+ua/etherium/listeners/MainListener$1.class
+ua/etherium/commands/CommandManager.class
+ua/etherium/AtheriumEnchants.class
+ua/etherium/managers/EnchantmentManager.class
